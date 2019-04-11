@@ -4,8 +4,8 @@
 4. Decompile the APK to .smali code (e.g. with [Apktool](https://ibotpeaches.github.io/Apktool/install))
 5. In the decompiled app, navigate to com.senseonics.gen12androidapp\smali\com\senseonics\db
 6. Copy/duplicate ConnectedTransmitterContentProvider.smali and name the new file GlucoseContentProvider.smali (see the file [GlucoseContentProvider.smali](https://github.com/BernhardRo/Esel/blob/Eversense_mod/mod/GlucoseContentProvider.smali) in this repo for references)
-7. Edit GlucoseContentProvider.smali and rename every instance of `ConnectedTransmitterContentProvider` to `GlucoseContentProvider`and `connectedTransmitters` to `glucosereadings` (in the SQL statements) - except of line 29: for security reasons, rename the string in `performDelete` to something like `deletenotsupported`
-8. Modify com.senseonics.gen12androidapp\AndroidManifest.xml: Replace line 66 (<provider...) with:
+7. Edit GlucoseContentProvider.smali and rename every instance of `ConnectedTransmitterContentProvider` to `GlucoseContentProvider`and `connectedTransmitters` to `glucosereadings` (in the SQL statements) - except of line 23: for security reasons, rename the string in `performDelete` to something like `deletenotsupported`
+8. Modify com.senseonics.gen12androidapp\AndroidManifest.xml: Replace line 32 (`<provider android:authorities="com.senseonics.gen12androidapp.transmitter"`...) with:
 `<provider android:authorities="com.senseonics.gen12androidapp.transmitter" android:grantUriPermissions="true" android:exported="true" android:name="com.senseonics.db.ConnectedTransmitterContentProvider"/>
         <provider android:authorities="com.senseonics.gen12androidapp.glucose" android:grantUriPermissions="true" android:exported="true" android:name="com.senseonics.db.GlucoseContentProvider"/>` (see the file [AndroidManifest.xml](https://github.com/BernhardRo/Esel/blob/Eversense_mod/mod/AndroidManifest.xml) in this repo for references)
 9. Compile the code according the documentation of your tool you have used to decompile it
