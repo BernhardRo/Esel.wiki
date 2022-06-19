@@ -11,3 +11,6 @@
 9. Compile the code according the documentation of your tool you have used to decompile it
 10. Sign the compiled APK (See the Android [Documentation](https://developer.android.com/studio/publish/app-signing#signing-manually) for help)
 11. Uninstall the original Eversense App on your phone (Warning: the local history of your CGM readings in your Eversense App will get lost) and install your new APK. The new App will behave just like the original one - except of the difference that the CGM reading can be accessed from other Apps e.g. by ESEL
+
+Some more details can also be found in the corresponding
+[README](https://github.com/BernhardRo/Esel/blob/master/mod/Readme.md)
